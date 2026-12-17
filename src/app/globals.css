@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --midnight: #080b1a;
+  --ink: #09090f;
+  --pink: #ff8db8;
+  --blush: #ffe0eb;
+  --champagne: #f4d6a0;
+  --warm: #fff9f5;
+  --violet: #9b5cff;
+}
+
+@theme inline {
+  --color-midnight: var(--midnight);
+  --color-ink: var(--ink);
+  --color-pink: var(--pink);
+  --color-blush: var(--blush);
+  --color-champagne: var(--champagne);
+  --color-warm: var(--warm);
+  --color-violet: var(--violet);
+  --font-display: var(--font-display), "Times New Roman", serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-script: var(--font-script), cursive;
+  --font-hand: var(--font-hand), cursive;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--midnight);
+  color: var(--warm);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--pink) 45%, transparent);
+}
+
+/* Elegant gradient text used for names and headlines */
+.text-gilded {
+  background: linear-gradient(100deg, var(--champagne) 0%, #fff6e4 30%, var(--pink) 55%, var(--champagne) 80%, #fff6e4 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gild 7s ease-in-out infinite;
+}
+
+@keyframes gild {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* drop-shadow (not text-shadow) so it also works on gradient-clipped text */
+.text-glow {
+  filter: drop-shadow(0 0 18px color-mix(in oklab, var(--pink) 45%, transparent)) drop-shadow(0 0 42px color-mix(in oklab, var(--pink) 22%, transparent));
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--champagne) 80%, transparent), transparent);
+  height: 1px;
+}
+
+/* Light rays for the announcement */
+.light-rays {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in oklab, var(--blush) 9%, transparent) 0deg 3deg, transparent 3deg 15deg);
+  mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 55%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 55%);
+  filter: blur(2px);
+  animation: rays 60s linear infinite;
+}
+
+@keyframes rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Letter paper */
+.paper {
+  background-color: #fffaf3;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(120% 80% at 50% 0%, #fffdf9 0%, #fbf0e2 70%, #f3e2cc 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 30px 80px -20px rgba(0, 0, 0, 0.6),
+    0 8px 24px -8px rgba(60, 20, 30, 0.4);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-bottom {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gilded,
+  .light-rays {
+    animation: none;
+  }
+}

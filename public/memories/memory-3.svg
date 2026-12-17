@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1830"/><stop offset="1" stop-color="#ffc6d6"/></linearGradient>
+<radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff6ea"/><stop offset="0.45" stop-color="#fff6ea" stop-opacity="0.9"/><stop offset="1" stop-color="#fff6ea" stop-opacity="0"/></radialGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3d5e"/><stop offset="1" stop-color="#5e2443"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.12 0"/></filter>
+</defs>
+<rect width="800" height="1000" fill="url(#sky)"/>
+<circle cx="253" cy="313" r="1" fill="#fff" opacity="0.52"/><circle cx="628" cy="252" r="1" fill="#fff" opacity="0.66"/><circle cx="490" cy="142" r="1" fill="#fff" opacity="0.42"/><circle cx="744" cy="250" r="2" fill="#fff" opacity="0.54"/><circle cx="164" cy="128" r="1" fill="#fff" opacity="0.82"/><circle cx="545" cy="209" r="1" fill="#fff" opacity="0.70"/><circle cx="75" cy="91" r="1" fill="#fff" opacity="0.48"/><circle cx="41" cy="147" r="2" fill="#fff" opacity="0.66"/><circle cx="406" cy="375" r="2" fill="#fff" opacity="0.54"/><circle cx="600" cy="237" r="1" fill="#fff" opacity="0.83"/><circle cx="109" cy="28" r="1" fill="#fff" opacity="0.60"/><circle cx="274" cy="354" r="2" fill="#fff" opacity="0.77"/>
+<circle cx="404" cy="437" r="230" fill="url(#sun)" opacity="0.55"/>
+<circle cx="404" cy="437" r="70" fill="#fff6ea"/>
+<path d="M0 664 C 180 569, 320 700, 480 620 S 720 566, 800 600 V1000 H0Z" fill="#8a3d5e" opacity="0.85"/>
+<path d="M0 760 C 220 682, 420 800, 600 730 S 760 700, 800 720 V1000 H0Z" fill="url(#fade)"/>
+<path d="M0 880 C 260 830, 520 920, 800 850 V1000 H0Z" fill="#5e2443"/>
+<g fill="#ffe0eb" opacity="0.8"><circle cx="586" cy="929" r="3.2"/><circle cx="277" cy="866" r="4.0"/><circle cx="69" cy="851" r="5.0"/><circle cx="727" cy="958" r="2.5"/><circle cx="374" cy="918" r="4.7"/><circle cx="622" cy="806" r="4.1"/><circle cx="256" cy="942" r="4.5"/><circle cx="627" cy="848" r="2.9"/><circle cx="104" cy="903" r="4.6"/><circle cx="535" cy="802" r="3.0"/><circle cx="108" cy="885" r="4.7"/><circle cx="60" cy="855" r="3.3"/><circle cx="465" cy="810" r="2.1"/><circle cx="669" cy="974" r="2.1"/></g>
+<rect width="800" height="1000" filter="url(#grain)"/>
+</svg>
